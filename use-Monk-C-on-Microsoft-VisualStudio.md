@@ -1,1 +1,1 @@
-mark for further contribute
+use the libmonkc4win.lib as a static library
