@@ -2,9 +2,9 @@
 
 ##elements
 1. **monkc**:               a little runtime written by C and Assemble
-2. (optional)**leamontea**: a library wrapped many C library provide OOP style interface
-3. (optional)**mcpp**:      "monkc pre-processor" can do pre-hash before compile and do some source check
-4. (optional)**mcbuild**:   a bash script for UNIX command line users. it generate Makefile automatically
+2. **leamontea**(optional): a library wrapped many C library provide OOP style interface
+3. **mcpp**(optional):      "monkc pre-processor" can do pre-hash before compile and do some source check
+4. **mcbuild**(optional):   a bash script for UNIX command line users. it generate Makefile automatically
 
 ##design and purpose
 The purpose of building this toolkit set is to enhancement the pure C ability with power
