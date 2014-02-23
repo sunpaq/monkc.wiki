@@ -2,7 +2,7 @@
 
 ##elements
 1. **monkc**:               a little runtime written by C and Assemble
-2. **leamontea**(optional): a library wrapped many C library provide OOP style interface
+2. **lemontea**(optional): a library wrapped many C library provide OOP style interface
 3. **mcpp**(optional):      "monkc pre-processor" can do pre-hash before compile and do some source check
 4. **mcbuild**(optional):   a bash script for UNIX command line users. it generate Makefile automatically
 
