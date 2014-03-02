@@ -2,11 +2,11 @@ because i need the wildcard function of GNU make
 to auto compile all the .c files under ./build folder
 
 FreeBSD users need to:
-#pkg install gmake
+**#pkg install gmake**
 
 then:
 cd src
-#gmake install
+**#gmake install**
 (or use sudo)
 
 build your project:
