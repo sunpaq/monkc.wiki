@@ -10,8 +10,8 @@ cd src
 (or use sudo)
 
 ####build your project:
-0.mkdir myproject && cd myproject
-1.mcbuild -create
-2.write code under src folder
-3.mcbuild -sync
-4.cd build && gmake
+0. mkdir myproject && cd myproject
+1. mcbuild -create
+2. write code under src folder
+3. mcbuild -sync
+4. cd build && gmake
