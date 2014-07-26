@@ -4,3 +4,6 @@ SystemV ABI:
 
 From IBM:
 [http://www.ibm.com/developerworks/library/l-ppc/](http://www.ibm.com/developerworks/library/l-ppc/)
+
+Assembly From IBM:
+[http://www.ibm.com/developerworks/linux/library/l-powasm1/index.html](http://www.ibm.com/developerworks/linux/library/l-powasm1/index.html)
