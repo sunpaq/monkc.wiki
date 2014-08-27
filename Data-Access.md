@@ -2,20 +2,21 @@ The Monk-C object is a chain of objects
 linked by their obj->super pointer
 
 For example:
-ColorBoard  Board  Plate  Rect  Node (class)
-colorboard->board->plate->rect->node (object)
 
-if you **new(ColorBoard)** you will get a chain start from colorboard
-end at node. 
+    ColorBoard  Board  Plate  Rect  Node (class)
+    colorboard->board->plate->rect->node (object)
+
+if you **new(ColorBoard)** 
+you will get a chain start from colorboard end at node. 
 each one of them hold their data and methods list
 you can access board's data easily at apple object just use:
 
-**obj->super->height** 
+    obj->super->height
 
 at apple object. but how about access the data in empire ?
 like this ?
 
-**obj->super->super->super->super->children**
+    obj->super->super->super->super->children
 
 no, this solution is fast but ugly.
 the core problem is how to locate the right object pointer
@@ -55,4 +56,3 @@ get the right object pointer of that class.
             call(child, Node, fillrect, nil);
         }
     }
-
