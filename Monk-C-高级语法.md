@@ -1,7 +1,7 @@
 ####1. 父类方法静态调用
 
     //动态调用父类方法（跟调用子类方法做法一样，只需知道父类消息名）
-`    ff(obj, methodName, 20, 30);`
+    ff(obj, methodName, 20, 30);
 
     //静态调用父类方法
     Super_methodName(0, &(obj->super), 20, 30);
