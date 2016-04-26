@@ -1,7 +1,7 @@
 ####1. 父类方法静态调用
 
     //动态调用父类方法（跟调用子类方法做法一样，只需知道父类消息名）
-    ff(obj, methodName, 20, 30);
+`    ff(obj, methodName, 20, 30);`
 
     //静态调用父类方法
     Super_methodName(0, &(obj->super), 20, 30);
@@ -214,12 +214,16 @@
     上述代码声明了两个计算量，实现了两个计算函数，
     并在对象初始化时绑定了它们。注意如下区别：
 
-    计算量：	                计算函数
-    computing(type, vname)	compute(type, fname)
+    计算量	                
+    computing(type, vname)
+    计算函数
+    compute(type, fname)
 
-    内部引用计算量：	        外部访问计算量：
-    obj->vname(obj)	        obj->vname(obj)
+    内部引用计算量	        
+    obj->vname(obj)	        
     cvar(vname)
+    外部访问计算量
+    obj->vname(obj)
 
     绑定计算量和计算函数的操作必须在对象初始化时（oninit）完成
     var(vname) = fname;
