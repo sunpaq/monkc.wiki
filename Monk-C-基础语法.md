@@ -1,40 +1,40 @@
-	1. 使用代码片段
+####1. 使用代码片段
 	
-	Monk-C 里面有一些定式写法，内容格式固定
-	可以使用代码编辑工具的代码片段功能来自动生成，无需手写
+    Monk-C 里面有一些定式写法，内容格式固定
+    可以使用代码编辑工具的代码片段功能来自动生成，无需手写
 	
-	如何在Xcode中使用代码片段
-	https://developer.apple.com/library/ios/recipes/xcode_help-source_editor/chapters/CreatingaCustomCodeSnippet.html
+    如何在Xcode中使用代码片段
+    https://developer.apple.com/library/ios/recipes/xcode_help- source_editor/chapters/CreatingaCustomCodeSnippet.html
 	
-	一个方便在SublimeText中使用代码片段的插件
-	https://packagecontrol.io/packages/SnippetMaker
+    一个方便在SublimeText中使用代码片段的插件
+    https://packagecontrol.io/packages/SnippetMaker
 	
-	2. Symbol表 & 避免重复包含
+####2. Symbol表 & 避免重复包含
 
-	C语言编译器按出现顺序存入标识符（Symbol）到表中（Symbol Table）
-	先出现的先入表，后续代码无法引用一个不在表中的标识符
-	所以在C语言中，如果B函数调用A函数，那么一定要按顺序定义：
-	
-	void A_func() {
-		…
-	}
-	
-	void C_func(); //前向声明
-	
-	void B_func(){
-		A_func();
-		C_func();
-	}
-	
-	void C_func(){ //声明的实现
-		…
-	}
-	
-	在一些不方便按顺序定义的情况下，可以使用前向声明的方法来让标识符
-	先“占位”先入表，具体实现可以在后续代码中给出。
-	C语言的这个特性非常重要，MC语言同样遵循这个规律。
+    C语言编译器按出现顺序存入标识符（Symbol）到表中（Symbol Table）
+    先出现的先入表，后续代码无法引用一个不在表中的标识符
+    所以在C语言中，如果B函数调用A函数，那么一定要按顺序定义：
 
-	由于C语言的 #include 指令仅仅进行内容拷贝工作，往往造成头文件被
+    void A_func() {
+	…
+    }
+	
+    void C_func(); //前向声明
+
+    void B_func(){
+        A_func();
+        C_func();
+    }
+
+    void C_func(){ //声明的实现
+	…
+    }
+
+    在一些不方便按顺序定义的情况下，可以使用前向声明的方法来让标识符
+    先“占位”先入表，具体实现可以在后续代码中给出。
+    C语言的这个特性非常重要，MC语言同样遵循这个规律。
+
+    由于C语言的 #include 指令仅仅进行内容拷贝工作，往往造成头文件被
 	重复包含，头文件中的标识符定义重复，编译出错
 	通常上C语言开发者会通过在所有.h文件中使用一个宏来避免这个问题
 	
