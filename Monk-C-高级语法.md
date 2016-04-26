@@ -29,7 +29,7 @@
     //实现一个工具方法（.c）
     utility(MyClass, int, onePlusAnother, int arg1, int arg2)
     {
-	return arg1 + arg2;
+        return arg1 + arg2;
     }
     //调用工具方法
     MyClass_onePlusAnother(10, 20);
@@ -54,8 +54,8 @@
     //一个名为 fly 的内部函数
     function(int, fly, voida)
     {
-	varscope(Duck);
-	printf("I am %s, flying", var(name) );
+        varscope(Duck);
+        printf("I am %s, flying", var(name) );
     }
 
     内部函数是只写在.c文件中，不对外公开的特殊方法（无法在.h头文件中声明）
@@ -114,27 +114,27 @@
     --------Abird.c---------------------//类文件
     function(void, fly, int height)
     {
-	printf("I fly %d meters high", height);
+        printf("I fly %d meters high", height);
     }
 
     function(void, swim, voida)
     {
-	printf("I am swiming");
+        printf("I am swiming");
     }
 
     function(void, guagua, voida)
     {
-	printf("Gua~ Gua~ !");
+        printf("Gua~ Gua~ !");
     }
 
     onload(Abird)
     {
-	if(load(Bird)) {
-	    #include "DuckProtocol.h"//自动拷贝协议内容
-	    return cla;
-	}else{
-	    return mull;
-	}
+        if(load(Bird)) {
+            #include "DuckProtocol.h"//自动拷贝协议内容
+            return cla;
+        }else{
+            return mull;
+        }
     }
 
     如上所示，协议功能只是一种巧妙的代码写法，并没有引入新语法。
@@ -182,29 +182,29 @@
     compute(double, distance);//在绑定前声明计算函数
     compute(double, height)//在绑定前实现计算函数
     {
-	varscope(SpyPlane);
-	return var(v1) + var(v2);
+        varscope(SpyPlane);
+        return var(v1) + var(v2);
     }
     oninit(SpyPlane)
     {
-	if(init(SpyPlane)) {
+        if(init(SpyPlane)) {
 	    var(v1) = 2;
 	    var(v2) = 3;
 	    var(height) = height;//绑定计算量－计算函数
 	    var(distance) = distance;//绑定计算量－计算函数
 	    var(radius) = 5;
 	    return obj;
-	}else{
+        }else{
 	    return mull;
-	}
+        }
     }
     compute(double, distance)//具体实现
     {
-	varscope(SpyPlane);
-	//sinx^2 + cosx^2 = 1 毕达哥拉斯恒等式
-	double cosr = cvar(height) / var(radius);//内部引用计算量cvar()
-	double sinr = sqrt(1 / cosr^2);
-	return var(radius) * sinr;
+        varscope(SpyPlane);
+        //sinx^2 + cosx^2 = 1 毕达哥拉斯恒等式
+        double cosr = cvar(height) / var(radius);//内部引用计算量cvar()
+        double sinr = sqrt(1 / cosr^2);
+        return var(radius) * sinr;
     }
     //坦克从外部访问侦察机的计算量
     SpyPlane* sp = new(SpyPlane);
