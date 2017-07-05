@@ -5,8 +5,7 @@
 	
 [如何在Xcode中使用代码片段](https://developer.apple.com/library/ios/recipes/xcode_help- source_editor/chapters/CreatingaCustomCodeSnippet.html)
 	
-    [一个方便在SublimeText中使用代码片段的插件]
-    (https://packagecontrol.io/packages/SnippetMaker)
+[一个方便在SublimeText中使用代码片段的插件](https://packagecontrol.io/packages/SnippetMaker)
 	
 #### 2. Symbol表 & 避免重复包含
 
