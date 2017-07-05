@@ -1,4 +1,4 @@
-####1. 使用代码片段
+#### 1. 使用代码片段
 	
     Monk-C 里面有一些定式写法，内容格式固定
     可以使用代码编辑工具的代码片段功能来自动生成，无需手写
@@ -9,7 +9,7 @@
     一个方便在SublimeText中使用代码片段的插件
     https://packagecontrol.io/packages/SnippetMaker
 	
-####2. Symbol表 & 避免重复包含
+#### 2. Symbol表 & 避免重复包含
 
     C语言编译器按出现顺序存入标识符（Symbol）到表中（Symbol Table）
     先出现的先入表，后续代码无法引用一个不在表中的标识符
@@ -51,7 +51,7 @@
     很多IDE会有C语言文件的模版自动包含上述宏，您完全没必要手写
     即使没有您也可以通过自定义代码片段的方法让工具自动为您写出
 
-####3. monkc.h & 预编译头文件.pch
+#### 3. monkc.h & 预编译头文件.pch
 
 	MC本身并没有改动C编译器，仅仅是一个静态链接库 libmonkc.a
 	为了使用定义好的各种语法糖，需要  #include "monkc.h"
@@ -68,7 +68,7 @@
 	clang -ccl -include-pch your.pch 来指定编译器前端(ccl)来包含pch文件
 	然后把 #include "monkc.h" 写到.pch文件里
 
-####4. 声明类（写在.h文件中）
+#### 4. 声明类（写在.h文件中）
 
 	//没有成员变量的类
 	class(MyClass, MCObject);
@@ -86,7 +86,7 @@
 	成员变量选填，分号结尾（没有后续内容时分号省略）
 	所有成员变量只能声明，无法赋值
 	
-####5. 声明方法（写在.h文件中，类声明下边）
+#### 5. 声明方法（写在.h文件中，类声明下边）
 
 	//没有参数和返回值的方法
 	method(MyClass, void, noArgsMethod, voida);
@@ -104,27 +104,27 @@
 	方法的参数类型有一些限制，后续介绍
 	用户可以简单的认为，方法参数列表跟C函数的一样即可
 	
-####6. 实现类（写在.c文件中）
+#### 6. 实现类（写在.c文件中）
 	
 	//写在开头的定式
 	oninit(MyClass) 
 	{
-		If(init(Super)) {
+		If(init(SuperClass)) {
 			//在这里进行成员变量的初始化
 			return obj;
 		}else{
-			return mull;
+			return null;
 		}
 	}
 	
 	//写在结尾的定式
 	onload(MyClass)
 	{
-		If(load(Super)){
+		If(load(SuperClass)){
 			//在这里进行方法的绑定
 			return cla;
 		}else{
-			return mull;
+			return null;
 		}
 	}
 	
@@ -141,12 +141,12 @@
 	
 	其中返回的 obj / cla 分别代表 object 和 class_instance
 	是暗藏在 oninit()/onload() 回调函数中的指针，后面我会详细介绍
-	符号 mull 等价于 NULL 特殊定义和改为小写只是为了做区别
+	符号 null 等价于 NULL 特殊定义和改为小写只是为了做区别
 	
-	oninit()/ onload()/init()/load() 这四个语法糖都直接传入方法名字，不需要引号
+	oninit()/onload()/init()/load() 这四个语法糖都直接传入方法名字，不需要引号
 	这两个定式不需要手写，在很多IDE和编辑器里，都支持代码片段功能(Code Snippet)
 
-####7. 实现方法（写在.c文件中）
+#### 7. 实现方法（写在.c文件中）
 
 	//返回int类型值的带有2个参数的方法
 	method(MyClass, MCBool, isAgeInRange, int min, int max)
@@ -164,7 +164,7 @@
 	obj->age，每个方法暗藏一个 MyClass* obj 指针，用来访问成员变量 
 	var(age)， 语法糖用来访问一个类的成员变量，其本身等价于 obj->age
 	
-####8. 绑定方法（写在 onload 回调函数中）
+#### 8. 绑定方法（写在 onload 回调函数中）
 
 	binding(MyClass, MCBool, isAgeInRange, int min, int max);
 	
@@ -179,7 +179,7 @@
 	其命名方式也采取“名词－动词”格式，都是自然完整的英语单词不用缩写
 	您无需特殊记忆关键字，会写英语单词就自然会写Monk-C代码
 	
-####9. 新建和清理对象
+#### 9. 新建和清理对象
 
 	MyClass* instance = new(MyClass);
 	
@@ -205,7 +205,7 @@
 		release(obj->mem1);
 		release(obj->mem2);
 		//父类清理代码
-		Super_bye(0, sobj, 0);
+		SuperClass_bye(sobj, 0);
 	}
 	
 	当一个类在其对象被释放前，需要做些清理工作的时候
@@ -213,22 +213,19 @@
 	被MC运行时自动调用，强烈推荐把这段定式保存为代码片段
 	免得手工敲入时忘记调用父类清理代码而造成内存泄漏
 
-####10. 方法调用
+#### 10. 方法调用
 
 	//静态调用
-	MyClass_isAgeInRange(0, instance, 20, 30);
+	MyClass_isAgeInRange(instance, 20, 30);
 	
 	//动态调用
 	ff(instance, isAgeInRange, 20, 30);
 	
 	对于一个对象，Monk-C 有静态和动态2种方法调用
-	静态的方法调用就是C语言本身的函数调用，类名_方法名(地址, 对象, 参数列表);
-	只不过需要额外传入2个参数：（0，instance －－－地址，对象）
-	其中地址永远为0，只有动态调用时才会由运行时传入一个地址值
-	
+	静态的方法调用就是C语言本身的函数调用，类名_方法名(对象, 参数列表);
 	动态方法调用是采用消息传递的概念，ff(对象，消息，参数列表)
 	
-####11. 响应消息和严格模式
+#### 11. 响应消息和严格模式
 	
 	所有静态调用都会跟传统C语言一样有编译器做类型检查，更安全
 	但动态方法调用就不一样了：对象可能会响应消息，也可能不响应
@@ -243,7 +240,7 @@
 	这个时候需要修改 monkc.h 中的一个宏定义为 #define MC_STRICT_MODE 0
 	来关闭严格模式，这样就不会退出整个进程
 	
-####12. 方法调用最佳实践
+#### 12. 方法调用最佳实践
 	
 	Monk-C 鼓励使用者分清使用静态和动态调用的场合，在开发效率和运行效率间找到平衡
 	
