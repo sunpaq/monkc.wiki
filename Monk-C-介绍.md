@@ -37,25 +37,17 @@
 #### 4. 常用语法糖
 
     class
-    computing
-	
-    compute
-    method
-    function
-    utility
-	 
-    oninit
-    onload
-    init
-    load
-    binding
-    mixing
-	
-    var
-	
-    new
+    oninit/init
+    onload/load
+    onextend/extend
+    computing/compute/computed
+    method/function/utility
+    binding/mixing
+    obj/sobj
+    var/svar/cpt
+    new/retain/release
     ff
 
-    总计16个，学会这16个关键字的使用，您就可以使用Monk-C自由的编写软件了！
+    总计24个，学会这24个关键字的使用，您就可以使用Monk-C自由的编写软件了！
     （所有这些语法糖都定义在 monkc.h 文件中，当这些关键字跟您的现有系统有命名冲突时
     您可以直接修改他们的名字）
