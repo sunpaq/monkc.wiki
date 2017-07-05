@@ -1,11 +1,11 @@
-####1. 父类方法静态调用
+#### 1. 父类方法静态调用
 
     //动态调用父类方法（跟调用子类方法做法一样，只需知道父类消息名）
     ff(obj, methodName, 20, 30);
 
     //静态调用父类方法
-    Super_methodName(0, &(obj->super), 20, 30);
-    Super_methodName(0, sobj, 20, 30);
+    Super_methodName(&(obj->Super), 20, 30);
+    Super_methodName(sobj, 20, 30);
 
     由于静态方法调用有编译器进行类型检查，静态方法的第二个参数
     MyClass* obj，必须传入正确类型的对象，否则编译器报错
@@ -17,7 +17,7 @@
     在静态调用其父类方法时，需要传入父对象指针 &(obj->super) 
     sobj 是一个语法糖等价于 &(obj->super)，用来简化代码
 
-####2. 工具方法
+#### 2. 工具方法
 
     实际软件开发过程中，我们有时仅仅需要一个跟类相关联的简单C函数
     函数中无需访问任何对象数据，所有数据都从参数传入
@@ -46,7 +46,7 @@
     在一个工具方法被设计出来时，我们往往很难断定它今后会不会用到对象数据
     这时utility 到method 的无缝切换特点就鼓励您放心大胆的按自己的设计去写
 
-####3. 内部函数
+#### 3. 内部函数
 
     内部函数的叫法完全是为了区别于传统C函数，并强调其“不对外公开”
     下文中所有出现“函数”的地方一律等价于“内部函数”
@@ -54,7 +54,7 @@
     //一个名为 fly 的内部函数
     function(int, fly, voida)
     {
-        varscope(Duck);
+        as(Duck);
         printf("I am %s, flying", var(name) );
     }
 
@@ -72,9 +72,9 @@
     mixing(int, fly, voida)
 
     方法静态调用
-    Class_fly(0, obj, 0)
+    Class_fly(obj, 0)
     函数静态调用
-    fly(0, obj, 0)
+    fly(obj, 0)
 
     方法和函数的动态调用完全一致：
     ff(obj, fly, 0);
@@ -85,18 +85,18 @@
     如果不对内部函数进行绑定，在外部是无法访问的
     这时内部函数就变成了完全私有的函数了
 
-####4. obj指针定型
+#### 4. obj指针定型
 
     跟方法一样，每个内部函数都暗藏一个 obj 指针，用于访问对象数据
-    由于函数语法糖省略了类名，传入的指针是 MCObject＊类型的，名为 _obj
+    由于函数语法糖省略了类名，传入的指针是 MCObject＊类型的，名为 any
     所以在访问对象数据时，需要对指针类型进行一次强制转换
     才能通过 obj->value 或 var(value) 这样的写法来访问数据
 
-    MyClass* obj = (MyClass*)_obj;
-    为了简化代码，MC定义了一个语法糖：varscope(MyClass);
+    MyClass* obj = (MyClass*)any;
+    为了简化代码，MC定义了一个语法糖：as(MyClass);
     写在函数实现第一行，独占一行，完全等价于上述强制转换代码。
 
-####5. 协议
+#### 5. 协议
 
     熟悉Objective-C的人一定知道一个概念：协议
     在其它语言中，这个概念一般被叫做：接口 ／抽象方法
@@ -132,9 +132,8 @@
         if(load(Bird)) {
             #include "DuckProtocol.h"//自动拷贝协议内容
             return cla;
-        }else{
-            return mull;
         }
+        return null;
     }
 
     如上所示，协议功能只是一种巧妙的代码写法，并没有引入新语法。
@@ -155,7 +154,7 @@
     当这个类的用户查看头文件的时候，就会明确的知道
     可以向其发送所有 DuckProtocol.h 包含的消息
 
-####6. 计算量 & 计算函数
+#### 6. 计算量 & 计算函数
 
     在软件开发实践中，我们常常需要某个对象的某个数据可以实时更新
     每次访问它的时候，都返回一个经由一套固定算法得出的计算值
@@ -182,7 +181,7 @@
     compute(double, distance);//在绑定前声明计算函数
     compute(double, height)//在绑定前实现计算函数
     {
-        varscope(SpyPlane);
+        as(SpyPlane);
         return var(v1) + var(v2);
     }
     oninit(SpyPlane)
@@ -194,13 +193,12 @@
 	    var(distance) = distance;//绑定计算量－计算函数
 	    var(radius) = 5;
 	    return obj;
-        }else{
-	    return mull;
         }
+        return null;
     }
     compute(double, distance)//具体实现
     {
-        varscope(SpyPlane);
+        as(SpyPlane);
         //sinx^2 + cosx^2 = 1 毕达哥拉斯恒等式
         double cosr = cvar(height) / var(radius);//内部引用计算量cvar()
         double sinr = sqrt(1 / cosr^2);
@@ -220,9 +218,10 @@
 
     内部引用计算量	        
     obj->vname(obj)	        
-    cvar(vname)
+    cpt(vname)
     外部访问计算量
     obj->vname(obj)
+    computed(obj, vname)
 
     绑定计算量和计算函数的操作必须在对象初始化时（oninit）完成
     var(vname) = fname;
