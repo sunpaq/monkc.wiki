@@ -3,8 +3,7 @@
     Monk-C 里面有一些定式写法，内容格式固定
     可以使用代码编辑工具的代码片段功能来自动生成，无需手写
 	
-[如何在Xcode中使用代码片段]
-(https://developer.apple.com/library/ios/recipes/xcode_help- source_editor/chapters/CreatingaCustomCodeSnippet.html)
+[如何在Xcode中使用代码片段](https://developer.apple.com/library/ios/recipes/xcode_help- source_editor/chapters/CreatingaCustomCodeSnippet.html)
 	
     [一个方便在SublimeText中使用代码片段的插件]
     (https://packagecontrol.io/packages/SnippetMaker)
