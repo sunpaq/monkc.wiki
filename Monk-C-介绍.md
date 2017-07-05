@@ -1,9 +1,9 @@
-####1. GitHub 链接
+#### 1. GitHub 链接
 
     https://github.com/sunpaq/monkc
     BSD协议下开源
 	
-####2. 语言特点
+#### 2. 语言特点
 
     Monk-C 是用来辅助C语言编程的一个库，简称MC，没有官方中文名。
     MC没有改动C语言编译器，所以不是一种编程语言。不过由于其宏命令增加了一些语法，
@@ -18,7 +18,7 @@
     X86_64［MacOS ／Linux］
     ARM64 ［iOS ／Android］
 
-####3. 名词解释
+#### 3. 名词解释
 
     - MCRuntime: MC 的运行时库，动态的绑定和调用方法，是在面向对象方面对C语言的扩展。
 	
@@ -35,7 +35,7 @@
 	
     - 语法糖：使用C语言宏编写，用来简化面向对象C代码
 
-####4. 常用语法糖
+#### 4. 常用语法糖
 
     class
     computing
@@ -53,7 +53,6 @@
     mixing
 	
     var
-    varscope
 	
     new
     ff
