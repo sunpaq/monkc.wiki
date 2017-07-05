@@ -1,8 +1,7 @@
 #### 1. GitHub 链接
 
-    [https://github.com/sunpaq/monkc](https://github.com/sunpaq/monkc)
-    BSD协议下开源
-	
+[https://github.com/sunpaq/monkc BSD协议下开源](https://github.com/sunpaq/monkc)
+
 #### 2. 语言特点
 
     Monk-C 是用来辅助C语言编程的一个库，简称MC，没有官方中文名。
