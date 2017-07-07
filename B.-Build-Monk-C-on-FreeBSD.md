@@ -1,17 +1,9 @@
-because i need the wildcard function of GNU make
-to auto compile all the .c files under ./build folder
+just like build Monk-C on Linux and Mac
 
-#### FreeBSD users need to:
-**#pkg install gmake**
+you need:
+1.clang
+2.ruby
+3.gem install mcbuild
 
-#### then:
-cd src
-**#gmake install**
-(or use sudo)
-
-#### build your project:
-0. mkdir myproject && cd myproject
-1. mcbuild -create
-2. write code under src folder
-3. mcbuild -sync
-4. cd build && gmake
+for details please refer to:
+https://github.com/sunpaq/mcbuild
